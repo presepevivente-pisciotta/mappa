@@ -249,7 +249,7 @@ ${PP(70,150,{t:'#c0605a',m:B,v:B,h:'#5a3a22',a:'f'})}
 <g transform="translate(118 150)">${shadow(0,0,22)}<path d="M-22-4q22 10 44 0" stroke="${WD2}" stroke-width="3" fill="none"/><path d="M-16-6h32l-3-16h-26Z" fill="#d9a86b" ${ink}/><path d="M-16-6l-3-16M16-6l3-16" stroke="${WD2}" stroke-width="2"/></g>
 <g fill="none" stroke="#e0b47a" stroke-width="1.8"><path d="M150 166q5-7 9 0t8 0"/><path d="M196 170q5-7 9 0"/><path d="M246 164q5-7 9 0t8 0"/></g>`),
 
-5:()=>S(out()+`
+6:()=>S(out()+`
 <path d="M72 150V80Q160 6 248 80V150" fill="none" stroke="${G2}" stroke-width="7"/><path d="M72 150V80Q160 6 248 80V150" fill="none" stroke="#86a05e" stroke-width="3" stroke-dasharray="3 5"/>
 ${[[72,128],[72,104],[78,80],[96,58],[124,42],[160,35],[196,42],[224,58],[242,80],[248,104],[248,128]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${['#fbf8f0','#e98a8a',Y][i%3]}" ${ink} stroke-opacity=".3"/>`).join('')}
 ${PP(160,136,{s:.92,t:'#f1e6cc',m:'#3a5a8a',h:'#d8d2c6',b:1,a:'w',hat:`<path d="M-8-53h16l-2-7h-12Z" fill="#f1e6cc" ${ink}/>`})}
@@ -258,7 +258,7 @@ ${PP(46,162,{s:.55,t:'#e98a8a',h:'#6a4426',a:'u',hold:`<circle cx="15" cy="-58" 
 ${amph(92,166,.7)}${amph(228,166,.7)}
 <g fill="#e98a8a">${[[110,170],[150,174],[200,172],[176,166],[136,168]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8"/>`).join('')}</g>`),
 
-6:()=>S(out()+`
+5:()=>S(out()+`
 <rect x="22" y="72" width="100" height="78" fill="#efd9b0" ${ink}/><path d="M16 74L72 42L128 74Z" fill="${R}" ${ink}/><path d="M58 150V110Q72 96 86 110V150Z" fill="${WD2}" ${ink}/><rect x="34" y="90" width="14" height="12" fill="${WD2}"/><rect x="98" y="90" width="14" height="12" fill="${WD2}"/>
 <path d="M44 150q-6-12 2-18q6 6 0 18Z" fill="#86a05e"/><circle cx="46" cy="134" r="3" fill="#e98a8a"/>
 ${PP(170,150,{t:'#c0605a',m:B,v:B,h:'#5a3a22',a:'f',r:9,halo:1})}${PP(198,150,{t:'#8a5a7a',m:'#b5532f',v:'#d9c39c',h:'#a8a096',a:'f',f:1,r:-9})}
@@ -387,38 +387,38 @@ ${[[270,'#6a3d6e','#e7b347'],[289,'#2f6b4a','#c0603a'],[308,'#a8282b','#2f62a3']
 
 /* ---------- le 16 tappe ---------- */
 const T=[
-[1,241,469,'Punto di partenza – Nazaret','Piazza Raffaele Pinto','Luca 1,26',
-'Il viaggio comincia qui, sulle note di «Presto, venite». La piazza diventa Nazaret, il piccolo villaggio di Galilea dove vivono Maria e Giuseppe, e il menestrello invita tutti a seguirlo tra vicoli e balconi. Da qui parte un turno ogni mezz\'ora: basta seguire la lunga scia, la Stella ci guiderà.'],
-[2,274,669,'Lavandaie','All\'imbocco di Via Castello','',
-'Il menestrello ci porta al lavatoio, dove le donne di Nazaret lavano i panni tutte insieme, in armonia. Tra loro c\'è anche Maria. Cantando strofinano e strizzano tappeti, vesti e tendaggi e li stendono al sole: come Dio rende puro il cuore, loro con l\'acqua tolgono lo sporco.'],
-[3,441,755,'Casa di Maria – Annunciazione','Via Castello','Luca 1,26-38',
-'Maria lascia le lavandaie e torna a casa a piegare il bucato. All\'improvviso la voce dell\'angelo la saluta: avrà un figlio, che sarà grande e regnerà per sempre. Maria non capisce, perché non ha ancora uno sposo, ma l\'angelo le dice di non temere: nulla è impossibile a Dio. E Maria canta il suo sì.'],
-[4,595,919,'Casa di Giuseppe','Via Castello','Matteo 1,18-24',
-'Maria raggiunge Giuseppe, il falegname, per dargli la grande notizia: sarà la madre del Messia. Giuseppe non riesce a crederci, e Maria, prima di partire per far visita alla cugina Elisabetta, gli lascia il tempo di riflettere. Più tardi un angelo gli chiederà di fare da padre al Bambino e di chiamarlo Gesù. Giuseppe ha paura di non esserne all\'altezza, ma Maria lo convince che è un grande dono del Signore.'],
-[5,632,1133,'Matrimonio','In fondo a Via Castello','Matteo 1,24',
-'Venite, accorrete: oggi si sposano Maria di Nazaret e Giuseppe della stirpe di Davide! Maria arriva con il velo da sposa, accompagnata dalle damigelle e da bambini in festa. Davanti al sacerdote gli sposi si scambiano gli anelli e la promessa di fedeltà, poi cantano insieme «Ti amerò». Subito dopo partiranno per Betlemme.'],
-[6,712,1012,'Casa di Elisabetta','Lungo Via Castello, sotto il Palazzo Marchesale','Luca 1,39-56',
-'Maria va a trovare la cugina Elisabetta, al sesto mese di gravidanza. Le due donne si abbracciano davanti all\'uscio ed Elisabetta la saluta come benedetta tra le donne: appena ha sentito la sua voce, il bambino che porta in grembo ha sussultato di gioia. Maria risponde con il canto del Magnificat. Quando escono di casa, Elisabetta tiene in braccio il piccolo Giovanni e Maria è ormai in attesa.'],
-[7,690,751,'Osteria','Via Cannone','',
-'Sulla strada per Betlemme ci si ferma all\'osteria, piena di gente che mangia, chiacchiera e discute. Un organetto suona e i bambini ballano; i commensali chiedono pane e formaggio e l\'oste arriva con una brocca di vino. Finché uno squillo di tromba attira l\'attenzione di tutti…'],
-[8,793,590,'Betlemme','Piazzetta dei Caduti','Luca 2,4',
-'Ecco Betlemme, «ventre del mondo, seconda Roma»: una città dove si incrociano destini, affari e ricchezze, affollata di gente arrivata da ogni parte per il censimento. Anche Maria e Giuseppe, partiti da Nazaret, devono venire qui, perché Giuseppe è della stirpe di Davide.'],
-[9,858,664,'Banditori del censimento','Sotto la Piazzetta dei Caduti','Luca 2,1-3',
-'Squilli di tromba, e il centurione grida: «Udite, udite!». Per decreto dell\'imperatore Ottaviano Augusto, del Senato e del Popolo di Roma è ordinato il censimento di tutti gli uomini di Siria e di Giudea. Ognuno deve tornare alla città dei suoi padri e farsi registrare con la famiglia e i suoi beni, portando il sigillo e l\'olio per la tassa.'],
-[10,953,577,'Mercato','Piazzetta dei Caduti','',
-'Il mercato di Betlemme fa invidia a tutto l\'Impero, e i venditori lo cantano chiamando le donne a comprare. Sui banchi c\'è di tutto: frutta, datteri e mandorle, miele e confetture, pane, tessuti e collane, incensi, profumi ed essenze, ceste di vimini e lampade a olio. Finita la canzone, un mendicante incappucciato chiede l\'elemosina: passate le guardie, si toglie il cappuccio e ci guida verso il censimento.'],
-[11,1097,745,'Ufficio del censimento','Palazzo Marchesale','Luca 2,5',
-'I centurioni prendono posto davanti all\'ingresso del castello: qui si tiene il censimento. Come tanti, anche Maria e Giuseppe sono arrivati fin qui per farsi registrare. Stanotte le lanterne serviranno a poco: sarà la luce della stella a guidarci.'],
-[12,1188,631,'Largo delle locande','Largo Pappacoda, all\'inizio di Via Roma','Luca 2,7',
-'Maria e Giuseppe scendono dall\'ufficio del censimento stanchi del lungo cammino e cercano un riparo per la notte. Due locandieri li cacciano: il primo perché sono poveri, il secondo perché Maria è incinta. Maria vacilla; una bambina e sua madre le portano pane e acqua fresca e le indicano un casolare abbandonato poco più avanti. Intanto, da una finestra, un profeta grida di pentirsi e di seguire la stella, ma il governatore arriva con i suoi soldati e lo fa arrestare.'],
-[13,1403,709,'Via dei mestieri','Via Roma','',
-'Lasciamo che Maria e Giuseppe, seguendo la stella, trovino il loro riparo. Lungo questa via, nella notte più magica dei tempi, gli artigiani sono al lavoro nelle loro botteghe: il fabbro, il ciabattino, l\'impagliatore di sedie… Spuntano tra balconi, finestre, vicoli e portoni, e accanto a ognuno c\'è una breve frase da leggere.'],
-[14,1659,558,'Ufficio del governatore','Palazzo Mandina','',
-'Mentre la cometa si fa sempre più lucente, un\'altra luce acceca governanti e soldati: la superbia. Il profeta viene portato davanti al governatore, che lo fa rinchiudere nelle segrete perché nessuno possa più ascoltarlo. Il consigliere acclama Cesare Augusto ed Erode, e il governatore canta il suo potere tra i centurioni che gridano «Dux!».'],
-[15,2012,739,'Piazza dei lavori','Fine di Via Roma, vicino alla Chiesa Madre','Matteo 2,1-2',
-'Seguendo la stella si arriva in una piazzetta che sembra un quadro di paese: le donne lavorano a maglia, fanno la pasta in casa, arrostiscono le castagne e cucinano. È una notte strana, la luna sembra un gomitolo di lana e nessuno riesce a dormire. Dai balconi la gente canta che la cometa indicherà la strada, ed ecco che arrivano i Magi con i loro doni preziosi.'],
-[16,2166,934,'Capanna','Largo Don Antonino Cammarata','Luca 2,6-7 · Matteo 2,9-11',
-'Il corteo scende fino alla capanna: la profezia si è avverata, è nato Gesù. I Magi, venuti dall\'Oriente dopo un lungo viaggio dietro la cometa, si inchinano e gli offrono i loro doni: l\'oro perché sarà grande, l\'incenso per i prodigi che saprà mostrare e la mirra, presagio di dolore. Benino si addormenta: il suo sogno, che è anche il nostro, è diventato realtà. Il presepe si chiude con il canto «Luce su Betlemme». Buon Natale!']
+[1,241,469,"Punto di partenza – Nazaret","Piazza Raffaele e Biagio Pinto","Luca 1,26",
+"Il viaggio comincia qui: il menestrello invita i visitatori ad entrare a Nazaret, il piccolo villaggio di Galilea dove vivono Maria e Giuseppe."],
+[2,274,669,"Lavandaie","Via Castello","",
+"Al lavatoio le donne di Nazaret lavano i panni tutte insieme, in armonia. Tra loro c'è anche Maria. Cantando strofinano e strizzano tappeti, vesti e tendaggi e li stendono al sole: come Dio rende puro il cuore, loro con l'acqua tolgono lo sporco."],
+[3,441,755,"Casa di Maria – Annunciazione","Via Castello","Luca 1,26-38",
+"Maria lascia le lavandaie e torna a casa a piegare il bucato. All'improvviso la voce dell'angelo la saluta: avrà un figlio, che sarà grande e regnerà per sempre. Maria non capisce, perché non ha ancora uno sposo, ma l'angelo le dice di non temere: nulla è impossibile a Dio."],
+[4,595,919,"Casa di Giuseppe","Via Castello","Matteo 1,18-24",
+"Maria raggiunge Giuseppe per dargli la grande notizia: sarà la madre del Messia. Giuseppe non riesce a crederci, e Maria, prima di partire per far visita alla cugina Elisabetta, gli lascia il tempo di riflettere. Più tardi un angelo gli chiederà di fare da padre al Bambino e di chiamarlo Gesù."],
+[5,632,1133,"Casa di Elisabetta","Via Castello","Luca 1,39-56",
+"Maria va a trovare la cugina Elisabetta, al sesto mese di gravidanza. Le due donne si abbracciano davanti all'uscio ed Elisabetta la saluta come benedetta tra le donne: appena ha sentito la sua voce, il bambino che porta in grembo ha sussultato di gioia."],
+[6,712,1012,"Matrimonio","Via Castello","Matteo 1,24",
+"Venite, accorrete: oggi si sposano Maria di Nazaret e Giuseppe della stirpe di Davide!"],
+[7,690,751,"Osteria","Via Cannone","",
+"Sulla strada per Betlemme ci si ferma all'osteria, piena di gente che mangia, chiacchiera e discute. Finché uno squillo di tromba attira l'attenzione di tutti…"],
+[8,793,590,"Betlemme","Via Roma","Luca 2,4",
+"Ecco Betlemme, «ventre del mondo, seconda Roma»: una città dove si incrociano destini, affari e ricchezze, affollata di gente arrivata da ogni parte per il censimento."],
+[9,858,664,"Banditori del censimento","Sotto la Piazzetta dei Caduti","Luca 2,1-3",
+"Squilli di tromba, e il centurione grida: «Udite, udite!». Per decreto dell'imperatore Ottaviano Augusto, del Senato e del Popolo di Roma è ordinato il censimento di tutti gli uomini di Siria e di Giudea."],
+[10,953,577,"Mercato","Piazzetta dei Caduti","",
+"Il mercato di Betlemme fa invidia a tutto l'Impero. Sui banchi c'è di tutto: frutta, datteri e mandorle, miele e confetture, pane, tessuti e collane, incensi, profumi ed essenze, ceste di vimini e lampade a olio."],
+[11,1097,745,"Ufficio del censimento","Palazzo Marchesale","Luca 2,5",
+"I centurioni prendono posto davanti all'ingresso del castello: qui si tiene il censimento. Come tanti, anche Maria e Giuseppe sono arrivati fin qui per farsi registrare."],
+[12,1188,631,"Largo delle locande","Largo Pappacoda","Luca 2,7",
+"Maria e Giuseppe scendono dall'ufficio del censimento stanchi del lungo cammino e cercano un riparo per la notte. Ma la ricerca di un posto per trascorrere la notte si rivela più difficile del previsto."],
+[13,1403,709,"Via dei mestieri","Via Roma","",
+"Lungo questa via gli artigiani sono al lavoro nelle loro botteghe: il fabbro, il ciabattino, l'impagliatore di sedie, il falegname…"],
+[14,1659,558,"Ufficio del governatore","Palazzo Mandina","",
+"Mentre la cometa si fa sempre più lucente, un'altra luce acceca governanti e soldati: la superbia del governatore, che acclama Cesare Augusto ed Erode."],
+[15,2012,739,"Piazza dei lavori","Piazza Pagano","Matteo 2,1-2",
+"In piazzetta le donne lavorano a maglia, fanno la pasta in casa, arrostiscono le castagne e cucinano. È una notte strana, la luna sembra un gomitolo di lana e nessuno riesce a dormire. Dai balconi la gente canta che la cometa indicherà la strada, ed ecco che arrivano i Magi con i loro doni preziosi."],
+[16,2166,934,"Capanna","Largo Don Antonino Cammarata","Luca 2,6-7 · Matteo 2,9-11",
+"La profezia si è avverata, è nato Gesù. I Magi, venuti dall'Oriente dopo un lungo viaggio dietro la cometa, si inchinano e gli offrono i loro doni. Benino si addormenta: il suo sogno, che è anche il nostro, è diventato realtà. Buon Natale!"]
 ].map(([n,x,y,t,dove,ref,txt])=>({n,x,y,t,dove,ref,txt}));
 
 /* ---------- mappa che si sposta e si ingrandisce ---------- */
