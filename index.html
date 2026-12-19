@@ -49,11 +49,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hs{border-radius:50%}
 .hs::before,.hs::after{content:"";position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;box-sizing:border-box}
 .hs::before{content:attr(data-n);display:grid;place-items:center;background:#2169a3;border:calc(var(--d)*.065) solid #fff;box-shadow:0 1px 3px rgba(40,20,10,.3);color:#fff;font:700 calc(var(--d)*.46)/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.02em}
-.hs::after{box-shadow:0 0 0 0 rgba(31,92,153,.55);animation:pulse 2.6s ease-out infinite}
-.hs:hover::after,.hs:focus-visible::after{box-shadow:0 0 0 5px rgba(231,179,71,.9);animation:none}
-.hs.on::before{border-color:#ffe7a3}
-.hs.on::after{box-shadow:0 0 0 5px #e7b347,0 0 0 9px rgba(231,179,71,.35);animation:none}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,92,153,.6)}70%{box-shadow:0 0 0 14px rgba(31,92,153,0)}100%{box-shadow:0 0 0 0 rgba(31,92,153,0)}}
+.hs::after{display:none}
+.hs:focus{outline:none}
+.hs:focus-visible::after{display:block;box-shadow:0 0 0 3px #e7b347}      /* solo per chi usa la tastiera */
+.hs.on::before{border-color:#e7b347}                                     /* tappa aperta: solo il bordo del pallino diventa dorato */
 /* legenda scritta dalla pagina, al posto di quella disegnata e con lo stesso aspetto */
 #leg{position:absolute;left:0;top:0;width:2576px;height:1602px;transform-origin:0 0;pointer-events:none}
 #leg .bg{position:absolute;left:50px;top:1276px;width:2480px;height:286px;background:#f3ebd6}
