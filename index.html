@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="mappa.jpg">
+<link rel="preload" as="image" href="mappa.webp" type="image/webp" fetchpriority="high">
 <style>
 :root{color-scheme:light;--bg:light-dark(#efe3cc,#22150e);--ink:light-dark(#4a2416,#f3e6cc);--card:light-dark(#fbf4e4,#2f1e15);--line:light-dark(#c9ae86,#6a4a34);--blue:#1f5c99;--rust:light-dark(#9b3d22,#e08a63);--muted:light-dark(#7a5a44,#cdb595)}
 *{box-sizing:border-box;min-width:0}
@@ -35,14 +35,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- impaginazione a tutto schermo ---------- */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 #top{flex:none;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 14px;padding:8px 16px 7px;padding-top:max(8px,env(safe-area-inset-top));text-align:center;background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:4}
-#top h1{font-size:clamp(21px,5.4vw,30px);color:var(--rust);letter-spacing:.05em;text-transform:uppercase}
-#top p{margin:0;font-style:italic;color:var(--muted);font-size:15px}
+#top h1{font-size:clamp(21px,5.4vw,30px);line-height:1.15;white-space:nowrap;color:var(--rust);letter-spacing:.05em;text-transform:uppercase}
+#top p{margin:0;line-height:1.4;white-space:nowrap;font-style:italic;color:var(--muted);font-size:15px}
 
 /* ---------- mappa: si sposta e si ingrandisce ---------- */
 #vp{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;background:var(--bg)}
 #vp.drag{cursor:grabbing}
 #scene{position:absolute;left:0;top:0;width:2576px;height:1602px;transform-origin:0 0;will-change:transform}
-#scene img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+#scene img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+/* mentre la mappa vera arriva si vede subito una sua versione leggerissima e sfocata, poi la nitida compare in dissolvenza */
+#scene .lq{filter:blur(6px)}
+#scene .full{opacity:0;transition:opacity .5s ease}
+#vp:not(.ready) #scene,#vp:not(.ready) #pins{visibility:hidden}     /* nulla si vede finché la mappa non è al suo posto */
+#scene .full.ok{opacity:1}
 #pins{position:absolute;inset:0;pointer-events:none}
 #pins button{pointer-events:auto;position:absolute;left:0;top:0;border:0;background:transparent;padding:0;touch-action:none}
 /* numeri scritti dalla pagina, sopra quelli disegnati: restano nitidi a ogni ingrandimento */
@@ -69,6 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #lbtn svg{width:20px;height:20px}
 #hint{position:absolute;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 32px);padding:9px 16px;border-radius:22px;background:rgba(40,20,10,.82);color:#fbf4e4;font-size:16px;text-align:center;pointer-events:none;transition:opacity .4s}
 #hint.off{opacity:0}
+#hint:empty{display:none}
 
 /* ---------- elenco delle tappe ---------- */
 #tappe{position:absolute;left:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;width:min(370px,calc(100% - 24px));max-height:calc(100% - 96px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:up .2s ease-out}
@@ -140,7 +146,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="app">
  <header id="top"><h1>Percorso presepe vivente</h1><p>Pisciotta · 27 e 28 dicembre 2026</p></header>
  <div id="vp">
-  <div id="scene"><img src="mappa.jpg" alt="Percorso presepe vivente, Pisciotta, 27 e 28 dicembre 2026: mappa illustrata del centro storico con le 16 tappe numerate" width="2576" height="1602" decoding="async"></div>
+  <div id="scene"><img class="lq" src="data:image/jpeg;base64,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" alt="" aria-hidden="true"><picture><source srcset="mappa.webp" type="image/webp"><img id="mapimg" class="full" src="mappa.jpg" alt="Percorso presepe vivente, Pisciotta, 27 e 28 dicembre 2026: mappa illustrata del centro storico con le 16 tappe numerate" width="2576" height="1602" fetchpriority="high"></picture></div>
   <div id="pins"></div>
   <div id="ctl">
    <button class="fab" id="zin" aria-label="Ingrandisci">+</button>
@@ -464,6 +470,11 @@ txt:'Alla fine del percorso ci si ritrova agli stand gastronomici.'});
 /* ---------- mappa che si sposta e si ingrandisce ---------- */
 {
 const $=id=>document.getElementById(id);
+/* la mappa nitida compare quando è pronta, senza scatti */
+{const mi=$('mapimg'),lq=document.querySelector('#scene .lq');
+ const ok=()=>{mi.classList.add('ok');setTimeout(()=>lq&&lq.remove(),800)};
+ const go=()=>(mi.decode?mi.decode():Promise.resolve()).then(ok,ok);
+ if(mi.complete&&mi.naturalWidth) go(); else {mi.addEventListener('load',go,{once:true});mi.addEventListener('error',ok,{once:true})}}
 const app=$('app'),vp=$('vp'),scene=$('scene'),pins=$('pins'),card=$('card'),tappe=$('tappe');
 const W0=2576,H0=1602;
 const AREA={x:70,y:262,w:2440,h:1012};            /* riquadro del disegno, senza titolo e legenda */
@@ -685,7 +696,7 @@ new ResizeObserver(()=>{
  const cxm=(vw/2-tx)/s,cym=(vh/2-ty)/s;   /* tiene al centro lo stesso punto della mappa */
  vw=nw;vh=nh;set(s,nw/2-cxm*s,nh/2-cym*s);
 }).observe(vp);
-set(...homeView());
+set(...homeView());vp.classList.add('ready');
 const fromHash=()=>{const m=location.hash.match(/^#tappa-(\d+)$/); if(m) show(+m[1]); else hide()};
 addEventListener('hashchange',fromHash);
 if(/^#tappa-\d+$/.test(location.hash)) fromHash();
